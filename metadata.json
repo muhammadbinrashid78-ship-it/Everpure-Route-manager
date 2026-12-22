@@ -1,0 +1,6 @@
+{
+  "name": "Everpure Route Manager",
+  "description": "Mobile-first PWA route, customer, vehicle, and daily delivery management application for Everpure Drinking Water in Islamabad and Rawalpindi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

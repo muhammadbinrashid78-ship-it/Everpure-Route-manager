@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-everpure-950: #09261D;
+  --color-everpure-900: #0E3B2E;
+  --color-everpure-800: #115E43;
+  --color-everpure-700: #0D7A53;
+  --color-everpure-600: #178F63;
+  --color-everpure-100: #E5F1EB;
+  --color-everpure-50: #F2F7F4;
+
+  --color-surface-canvas: #F5F8F6;
+  --color-surface-card: #FFFFFF;
+  --color-surface-border: #DCE4DE;
+  --color-ink-primary: #10231C;
+  --color-ink-secondary: #485B52;
+  --color-ink-muted: #667970;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-canvas);
+    color: var(--color-ink-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-everpure-700);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding for mobile PWAs */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Ensure Leaflet map stays cleanly inside app stacking context */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 10;
+  background: #e9eeea;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(14, 59, 46, 0.16);
+  border: 1px solid #dce4de;
+  padding: 2px;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+/* ============================================================================
+ * Dark Theme (Everpure Deep Forest) — activated via html.dark
+ * ============================================================================ */
+html.dark {
+  color-scheme: dark;
+  --color-surface-canvas: #0a1511;
+  --color-surface-card: #11211b;
+  --color-surface-border: #21382e;
+  --color-ink-primary: #e8f1ec;
+  --color-ink-secondary: #b4c5bc;
+  --color-ink-muted: #8fa499;
+}
+
+html.dark body {
+  background-color: #0a1511;
+  color: #e8f1ec;
+}
+
+/* Core surfaces */
+html.dark .bg-\[\#F5F8F6\] { background-color: #0a1511; }
+html.dark .bg-white { background-color: #11211b; }
+html.dark .bg-white\/80 { background-color: rgba(17, 33, 27, 0.85); }
+html.dark .bg-\[\#F9FBFA\] { background-color: #152821; }
+html.dark .bg-\[\#F2F7F4\] { background-color: #162b23; }
+html.dark .bg-\[\#E5F1EB\] { background-color: #1a352b; }
+html.dark .bg-\[\#EDF2EE\] { background-color: #1f352c; }
+html.dark .bg-\[\#D5DFD9\] { background-color: #243930; }
+
+/* Subtle hover surfaces */
+html.dark .hover\:bg-\[\#F2F7F4\]:hover { background-color: #1c352b; }
+html.dark .hover\:bg-\[\#F5F8F6\]:hover { background-color: #182e26; }
+html.dark .hover\:bg-\[\#F9FBFA\]:hover { background-color: #162b23; }
+html.dark .hover\:bg-\[\#E5F1EB\]:hover { background-color: #1f3f33; }
+html.dark .focus\:bg-white:focus { background-color: #152821; }
+
+/* Sidebar keeps deeper forest contrast */
+html.dark aside.bg-\[\#0E3B2E\],
+html.dark .bg-\[\#0E3B2E\] {
+  background-color: #08231b;
+}
+
+/* Borders & dividers */
+html.dark .border-\[\#DCE4DE\] { border-color: #243c32; }
+html.dark .border-\[\#E7EDE8\] { border-color: #1e332a; }
+html.dark .border-\[\#B7DEC9\] { border-color: #285643; }
+html.dark .divide-\[\#E7EDE8\] > :not(:last-child) { border-color: #1e332a; }
+html.dark .divide-\[\#F0F4F1\] > :not(:last-child) { border-color: #1c3027; }
+
+/* Text colors */
+html.dark .text-\[\#10231C\] { color: #e8f1ec; }
+html.dark .text-\[\#485B52\] { color: #b4c5bc; }
+html.dark .text-\[\#667970\] { color: #8fa499; }
+html.dark .text-\[\#8DA096\] { color: #71887c; }
+html.dark .text-\[\#B6C4BC\] { color: #3a5247; }
+html.dark .text-\[\#0E3B2E\] { color: #7fe0b3; }
+html.dark .text-\[\#115E43\] { color: #4ed09a; }
+html.dark .text-\[\#0D7A53\] { color: #4fd6a0; }
+
+/* Preserve crisp white ink on solid green / dark / red action buttons */
+html.dark .bg-\[\#115E43\] .text-\[\#10231C\],
+html.dark .bg-\[\#0E3B2E\] .text-\[\#10231C\] {
+  color: #ffffff;
+}
+html.dark .bg-\[\#115E43\].text-white,
+html.dark .bg-\[\#0E3B2E\].text-white {
+  color: #ffffff;
+}
+html.dark .hover\:bg-\[\#0E3B2E\]:hover {
+  background-color: #0d4b37;
+}
+
+/* Status & alert tinted panels */
+html.dark .bg-\[\#FFFBEB\] { background-color: #29200e; }
+html.dark .hover\:bg-\[\#FEF3C7\]:hover { background-color: #362910; }
+html.dark .border-\[\#FDE68A\] { border-color: #6b4e16; }
+html.dark .text-\[\#92400E\] { color: #fcd37d; }
+html.dark .text-\[\#92400E\]\/80 { color: rgba(252, 211, 125, 0.85); }
+html.dark .text-\[\#B45309\] { color: #fbbf48; }
+
+html.dark .bg-\[\#FEF2F2\] { background-color: #2c1417; }
+html.dark .hover\:bg-\[\#FEE2E2\]:hover { background-color: #3c1a1e; }
+html.dark .hover\:bg-\[\#FEF2F2\]:hover { background-color: #31171a; }
+html.dark .border-\[\#FECACA\] { border-color: #6e2930; }
+html.dark .text-\[\#991B1B\] { color: #fca5a5; }
+html.dark .text-\[\#B91C1C\] { color: #f87171; }
+
+html.dark .bg-\[\#EFF6FF\] { background-color: #132238; }
+html.dark .hover\:bg-\[\#DBEAFE\]:hover { background-color: #1a2f4d; }
+html.dark .border-\[\#BFDBFE\] { border-color: #2b4c7e; }
+html.dark .text-\[\#1E40AF\] { color: #93c5fd; }
+
+html.dark .bg-\[\#EEF8F2\] { background-color: #122d21; }
+html.dark .hover\:bg-\[\#DCF1E5\]:hover { background-color: #173b2b; }
+html.dark .text-\[\#15803D\] { color: #4ade80; }
+
+/* Form controls */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #e8f1ec;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #71887c;
+}
+
+/* Leaflet map & popups in dark mode */
+html.dark .leaflet-container {
+  background: #0d1b16;
+}
+html.dark .leaflet-tile-pane {
+  filter: brightness(0.84) invert(1) contrast(0.92) hue-rotate(190deg) saturate(0.75);
+}
+html.dark .leaflet-popup-content-wrapper,
+html.dark .leaflet-popup-tip {
+  background-color: #11211b;
+  color: #e8f1ec;
+  border-color: #243c32;
+}
+html.dark .leaflet-control-zoom a {
+  background-color: #11211b;
+  color: #e8f1ec;
+  border-color: #243c32;
+}
+html.dark .leaflet-control-zoom a:hover {
+  background-color: #1c352b;
+}
+
+/* Clean print layout for driver route sheets */
+@media print {
+  html,
+  html.dark,
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+  }
+
+  aside,
+  header,
+  nav,
+  [role="status"] {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
